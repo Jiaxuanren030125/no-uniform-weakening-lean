@@ -13,8 +13,8 @@ ORIGINAL = {
     "Ren_No_uniform_weakening_v005.tex": (35762, "8293c3cecfb0a12f1b6191a4abb165dbd1e942091bec71e36b0a21da12f568eb"),
 }
 REVISION = {
-    "Ren_Lean_revision.pdf": (119808, "a49e2242250a9792db9b07fefdecfaaa982dac5100ae30a18db1a43550c8d447"),
-    "Ren_Lean_revision.tex": (29124, "2cbefb7b03db4bcebcb2e25871e311fdefa26860468d10d699ffba65186998ac"),
+    "Ren_Lean_revision.pdf": (119772, "f3a266b337d9d6ba802804465dd4b19d5c2cfdf0427b7482c2bfe41bd971561b"),
+    "Ren_Lean_revision.tex": (29092, "1a8e1043971b94dbd9c74b1a9683a1493b9f5ac5f3f34dc1a98b71d914aff62c"),
 }
 
 

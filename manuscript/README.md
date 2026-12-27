@@ -2,7 +2,7 @@
 
 [Eight-page revision](Ren_Lean_revision.pdf) · [LaTeX source](Ren_Lean_revision.tex) · [Formal statements](../TDA/Paper.lean) · [Verification records](../verification/README.md)
 
-Page numbers refer to the revision in this directory. The mathematical starting point is Jiaxuan Ren's [Zenodo preprint, v006](https://doi.org/10.5281/zenodo.24545866). The revision gives explicit definitions, rewrites the proofs and numbers two intermediate propositions. It discloses AI assistance with the formalization and drafting.
+Page numbers refer to the revision in this directory. The mathematical starting point is Jiaxuan Ren's [Zenodo preprint, v006](https://doi.org/10.5281/zenodo.24545866). The revision gives explicit definitions, rewrites the proofs and numbers two intermediate propositions. AI tools assisted with the Lean 4 formalization.
 
 For a quick check of conventions, columns are sources and rows are destinations. In (1), first intersect the forward and backward sets for a single left vertex. Only then take the union over the left vertices in $S$. Example 2 shows that reversing those two operations changes the answer from 3 to 15.
 

@@ -8,8 +8,8 @@
     "main": {
       "tex": "manuscript/Ren_Lean_revision.tex",
       "pdf": "manuscript/Ren_Lean_revision.pdf",
-      "tex_sha256": "2cbefb7b03db4bcebcb2e25871e311fdefa26860468d10d699ffba65186998ac",
-      "pdf_sha256": "a49e2242250a9792db9b07fefdecfaaa982dac5100ae30a18db1a43550c8d447",
+      "tex_sha256": "1a8e1043971b94dbd9c74b1a9683a1493b9f5ac5f3f34dc1a98b71d914aff62c",
+      "pdf_sha256": "f3a266b337d9d6ba802804465dd4b19d5c2cfdf0427b7482c2bfe41bd971561b",
       "page_count": 8,
       "labels": {
         "sec:matching": {

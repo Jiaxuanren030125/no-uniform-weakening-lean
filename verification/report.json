@@ -34,7 +34,7 @@
     {
       "command": "python -X utf8 scripts/source_check.py",
       "result": "PASS",
-      "elapsed_seconds": 0.2,
+      "elapsed_seconds": 0.3,
       "log": "source.log"
     },
     {
@@ -58,43 +58,43 @@
     {
       "command": "lake build",
       "result": "PASS",
-      "elapsed_seconds": 471.2,
+      "elapsed_seconds": 874.8,
       "log": "build.log"
     },
     {
       "command": "lake lint --builtin-only",
       "result": "PASS",
-      "elapsed_seconds": 16.8,
+      "elapsed_seconds": 25.9,
       "log": "lint-text.log"
     },
     {
       "command": "lake env lean checks/Lint.lean",
       "result": "PASS",
-      "elapsed_seconds": 11.0,
+      "elapsed_seconds": 25.6,
       "log": "lint-declarations.log"
     },
     {
       "command": "lake env lean checks/Claims.lean",
       "result": "PASS",
-      "elapsed_seconds": 11.0,
+      "elapsed_seconds": 28.4,
       "log": "claims.log"
     },
     {
       "command": "lake env lean checks/Audit.lean",
       "result": "PASS",
-      "elapsed_seconds": 11.0,
+      "elapsed_seconds": 27.6,
       "log": "axioms.log"
     },
     {
       "command": "lake env leanchecker -v TDA",
       "result": "PASS",
-      "elapsed_seconds": 135.0,
+      "elapsed_seconds": 334.4,
       "log": "kernel-project.log"
     },
     {
       "command": "lake env leanchecker --fresh -v TDA",
       "result": "PASS",
-      "elapsed_seconds": 545.4,
+      "elapsed_seconds": 303.8,
       "log": "kernel-fresh.log"
     }
   ],
@@ -106,9 +106,9 @@
     "lake-manifest.json": "fc038863f54b0cefa814a2a86c5307dbbc786ab6170a6db2f8e91016d239c318",
     "lakefile.toml": "f45cbe0c6d4f78a061c87b05a87d20b0692515dfa726a8586ca5080dd8943414",
     "lean-toolchain": "2773c517aa90b66ea8a2c52bddddf84393157797f8341be0df45294fff7fd32e",
-    "manuscript/Ren_Lean_revision.pdf": "a49e2242250a9792db9b07fefdecfaaa982dac5100ae30a18db1a43550c8d447",
-    "manuscript/Ren_Lean_revision.tex": "2cbefb7b03db4bcebcb2e25871e311fdefa26860468d10d699ffba65186998ac",
-    "scripts/source_check.py": "6d795d395e6622688e63a5eee37e99c5cdb8796150687e010b757d5b11ab62f4",
+    "manuscript/Ren_Lean_revision.pdf": "f3a266b337d9d6ba802804465dd4b19d5c2cfdf0427b7482c2bfe41bd971561b",
+    "manuscript/Ren_Lean_revision.tex": "1a8e1043971b94dbd9c74b1a9683a1493b9f5ac5f3f34dc1a98b71d914aff62c",
+    "scripts/source_check.py": "6776e5996dffaac6ba6eec234da6a624ea91ce6a963c2c6416828fcde799abfd",
     "scripts/verify.ps1": "faf0fa044c404cd7db32c569466dec8706aeeeb906a0dbe4006dd6e801f3668b",
     "scripts/verify.py": "f4a9688b77df685d34085face956bfbef1e67ebfc0d0321a838047e076c5d98c",
     "TDA/CI/Binary.lean": "3363b2d6320ff93c37627ca2f613e16ef028a960d57b766afd507bdd380d686b",
