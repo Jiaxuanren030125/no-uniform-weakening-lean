@@ -1,0 +1,25 @@
+{
+  "title": "No uniform weakening for constrained invertibility — Lean 4 formalization",
+  "upload_type": "software",
+  "description": "Lean 4 proofs of the constrained invertibility and two-parameter persistence counterexamples from Jiaxuan Ren, No uniform weakening for constrained invertibility (Zenodo v006). The repository includes a revised manuscript, verification scripts and kernel replay records. The Apache-2.0 license applies to the software. The manuscript is a separate scholarly work.",
+  "creators": [
+    {
+      "name": "Ren, Jiaxuan"
+    }
+  ],
+  "license": "apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "constrained invertibility",
+    "multiparameter persistence",
+    "topological data analysis"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24545866",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    }
+  ]
+}

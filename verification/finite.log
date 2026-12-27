@@ -1,0 +1,21 @@
+{"c": 1, "h": 0, "field": "Q", "n": 7, "S": 1, "same": 3, "split": 3, "strict": false}
+{"c": 1, "h": 0, "field": "F2", "n": 7, "S": 1, "same": 3, "split": 3, "strict": false}
+{"c": 1, "h": 0, "field": "F3", "n": 7, "S": 1, "same": 3, "split": 3, "strict": false}
+{"c": 1, "h": 0, "field": "F5", "n": 7, "S": 1, "same": 3, "split": 3, "strict": false}
+{"c": 1, "h": 1, "field": "Q", "n": 11, "S": 2, "same": 3, "split": 9, "strict": false}
+{"c": 1, "h": 1, "field": "F2", "n": 11, "S": 2, "same": 3, "split": 9, "strict": false}
+{"c": 1, "h": 1, "field": "F3", "n": 11, "S": 2, "same": 3, "split": 9, "strict": false}
+{"c": 1, "h": 1, "field": "F5", "n": 11, "S": 2, "same": 3, "split": 9, "strict": false}
+{"c": 1, "h": 2, "field": "Q", "n": 19, "S": 4, "same": 3, "split": 15, "strict": true}
+{"c": 1, "h": 2, "field": "F2", "n": 19, "S": 4, "same": 3, "split": 15, "strict": true}
+{"c": 1, "h": 2, "field": "F3", "n": 19, "S": 4, "same": 3, "split": 15, "strict": true}
+{"c": 1, "h": 2, "field": "F5", "n": 19, "S": 4, "same": 3, "split": 15, "strict": true}
+{"c": 1, "h": 3, "field": "Q", "n": 35, "S": 8, "same": 3, "split": 27, "strict": true}
+{"c": 1, "h": 3, "field": "F2", "n": 35, "S": 8, "same": 3, "split": 27, "strict": true}
+{"c": 1, "h": 3, "field": "F3", "n": 35, "S": 8, "same": 3, "split": 27, "strict": true}
+{"c": 1, "h": 3, "field": "F5", "n": 35, "S": 8, "same": 3, "split": 27, "strict": true}
+{"c": 3, "h": 1, "field": "Q", "n": 410, "S": 32, "same": 186, "split": 378, "strict": false}
+{"c": 3, "h": 1, "field": "F2", "n": 410, "S": 32, "same": 186, "split": 378, "strict": false}
+{"c": 3, "h": 1, "field": "F3", "n": 410, "S": 32, "same": 186, "split": 378, "strict": false}
+{"c": 3, "h": 1, "field": "F5", "n": 410, "S": 32, "same": 186, "split": 378, "strict": false}
+PASS 20 finite support checks, 5 integer inverse pairs

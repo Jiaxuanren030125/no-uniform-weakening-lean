@@ -1,0 +1,2 @@
+Start UTC 2026-12-27T03:48:24.2773773Z. Project build directory confirmed absent. Pinned dependency caches retained. Command: python -X utf8 scripts/verify.py --kernel both --jobs 1
+End UTC 2026-12-27T04:08:29.1213988Z. Exit code 0.

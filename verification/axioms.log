@@ -1,0 +1,111 @@
+MODULE TDA.Path 26
+MODULE TDA.Persistence.Basic 39
+MODULE TDA.Persistence.ModulesBasic 32
+MODULE TDA.Persistence.ModulesSum 15
+MODULE TDA.Persistence.Modules 24
+MODULE TDA.Persistence.Indicator 23
+MODULE TDA.Persistence.ErosionPiece 59
+MODULE TDA.Persistence.ErosionDiagram 41
+MODULE TDA.Persistence.Refinement 14
+MODULE TDA.Persistence.Erosion 11
+MODULE TDA.Persistence.Geometry 45
+MODULE TDA.Persistence.IndicatorSummands 28
+MODULE TDA.Persistence.IndicatorImages 29
+MODULE TDA.General.Base 59
+MODULE TDA.General.MatchingBase 16
+MODULE TDA.General.BarcodeSplit 1
+MODULE TDA.General.Split 30
+MODULE TDA.General.Barcode 2
+MODULE TDA.General.Matching 5
+MODULE TDA.General.Neighborhood 64
+MODULE TDA.General.Refinement 6
+MODULE TDA.CI.Profile 18
+MODULE TDA.CI.Square 8
+MODULE TDA.CI.Inverse 30
+MODULE TDA.CI.Projection 69
+MODULE TDA.CI.Returns 28
+MODULE TDA.CI.Seed 47
+MODULE TDA.CI.Tensor 27
+MODULE TDA.CI.Binary 32
+MODULE TDA.CI.Dyadic 49
+MODULE TDA.CI.DyadicFenwick 60
+MODULE TDA.CI.Count 23
+MODULE TDA.CI.Problem 32
+MODULE TDA.CI.Main 18
+MODULE TDA.Persistence.Distances 29
+MODULE TDA.Persistence.Main 33
+MODULE TDA.Persistence.Original 6
+MODULE TDA.General.Main 17
+MODULE TDA.CI.Rows 4
+MODULE TDA.Threshold 24
+MODULE TDA.CI.Growth 39
+MODULE TDA.CI.DyadicEntries 37
+MODULE TDA.CI.Integer 27
+MODULE TDA.Paper 4
+MODULE TDA.General.DirectSum 34
+MODULE TDA.CI.Canonical 31
+MODULE TDA.CI.Visits 99
+MODULE TDA.CI.EndpointExample 34
+MODULE TDA.Examples 21
+MODULE TDA 0
+AUDIT_OK 50 modules 1449 declarations
+DISTINCT 1433
+USED propext
+USED Classical.choice
+USED Quot.sound
+'TDA.Paper.theorem_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.Paper.corollary_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.Paper.proposition_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.Paper.proposition_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.bjerkevik_6_10_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.General.conjecture_6_1_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.General.no_distance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.joint_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.Planar.correspondence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.Planar.eligible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.CI.rowSimple_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.CI.simple_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.Dyadic.integer_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.Dyadic.fenwick_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.Dyadic.fenwickHC_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.Binary.closed_walk_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.sq_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.project_mutual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.lift_mutual_visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.Rect.exact_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.exact_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.theorem1_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.arbitrarily_sparse_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.strict_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.inverse_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.no_uniform_weakening' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.Examples.change_of_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.Examples.profile_nineteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.EndpointExample.endpoint_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.Examples.ratio_five' depends on axioms: [propext, Quot.sound]
+'TDA.planar_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.grade_iff_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.common_iff_matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.gradeCommon_iff_erosion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.persistence_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.counterexample_erosion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.General.barcode_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.General.family_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.General.matching_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.General.en_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.General.common_iff_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.General.corollary_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.General.no_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.Dyadic.Canonical.first_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.Dyadic.Canonical.signed_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.Dyadic.Canonical.canonical_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.Dyadic.Canonical.step_arcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.Dyadic.Canonical.char_two_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.Dyadic.Canonical.char_two_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.General.Split.iso_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.General.split_iff_binarySum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.General.Split.pfd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.General.indecomp_iff_unsplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.General.barcode_iff_unsplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TDA.General.ranks_eq_unsplit' depends on axioms: [propext, Classical.choice, Quot.sound]

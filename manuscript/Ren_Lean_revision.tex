@@ -1,0 +1,653 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfborder={0 0 0},allbordercolors={0 0 0},
+ pdftitle={No uniform weakening for constrained invertibility},
+ pdfauthor={Jiaxuan Ren},
+ pdfsubject={Counterexamples to Bjerkevik's Conjectures 6.10 and 6.1 with a Lean 4 formalization}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+\newcommand{\field}{\mathbb F}
+\newcommand{\cyc}{\mathbb Z/b\mathbb Z}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\G}{\mathcal G}
+\newcommand{\e}{\mathbf e}
+\setlength{\parindent}{1.4em}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\begin{document}
+\begin{center}
+{\LARGE\bfseries No uniform weakening for constrained invertibility\par}
+\medskip
+{\large Jiaxuan Ren\par}
+\smallskip
+{\small Revised manuscript with a Lean 4 formalization\par}
+\end{center}
+
+\begin{abstract}
+Can the two sides of the directed support graph of inverse matrices
+always be paired within a bounded distance in both directions?
+For every field and every fixed positive odd radius \(c\) we construct
+counterexamples. Along a sequence of orders \(n\), a set of
+\(\Theta_c(n)\) vertices has only \(\Theta_c(n^{\log_b(b-1)})\)
+possible partners, where \(b=2^{2c-1}\). The same matrices yield
+two-parameter persistence modules at interleaving distance one with
+arbitrarily large finite bottleneck and common-refinement distances.
+These results disprove Bjerkevik's Conjectures 6.10 and 6.1 and have
+been formalized in Lean~4.
+\end{abstract}
+
+\section{The matching question}\label{sec:matching}
+
+Let \(B=A^{-1}\) over a field \(\field\). For each column \(i\) of
+\(A\), the identity \(1=(BA)_{ii}=\sum_j B_{ij}A_{ji}\) gives a
+row \(j\) with \(A_{ji}B_{ij}\ne0\). Different columns may be forced
+to use the same row. Bjerkevik asked whether one can always obtain
+distinct partners by allowing a bounded number of steps in each
+direction, independently of the matrix size
+\cite[Conjecture~6.10]{bjerkevik}.
+
+\begin{definition}[Constrained invertibility]\label{def:ci}
+A constrained invertibility (CI) problem is a pair \((\Pi,\Sigma)\) of \(n\times n\) matrices
+with entries in \(\{0,*\}\). A solution over \(\field\) is a pair
+\(A,B\) with \(AB=I_n\) and zeros wherever \(\Pi,\Sigma\), respectively,
+have zeros. A star permits any entry. A solution is \emph{simple} if
+each row of \(A\) contains one \(1\) and otherwise zeros.
+\end{definition}
+
+\begin{definition}[Weakening]\label{def:graph}
+Let \(\G\) have left vertices \(x_i\), right vertices \(y_j\) and directed arcs
+\[
+ x_i\to y_j \iff \Pi_{ji}=*,\qquad y_j\to x_i \iff \Sigma_{ij}=* .
+\]
+Columns are sources. Write \(d(v,w)\) for the minimum number of arcs
+in a directed walk from \(v\) to \(w\), or \(\infty\) if none exists.
+For a positive odd integer \(c\), the \(c\)-weakening allows exactly
+those slots across the two sides with directed distance at most \(c\)
+\cite[Definitions~6.6 and 6.9]{bjerkevik}.
+\end{definition}
+
+An invertible matrix of the simple form is a permutation matrix.
+Thus a simple solution of the \(c\)-weakening is equivalent to a
+perfect matching in the undirected graph \(\mathcal H_c\) of reciprocal
+allowed pairs. The right neighbors of a left set \(S\) are
+\begin{equation}\label{eq:neighbors}
+ N_c(S)=\{y_j:\exists x\in S,\ d(x,y_j)\le c\ \text{and}\ d(y_j,x)\le c\}.
+\end{equation}
+Both walks use the same \(x\), with no restriction on intermediate
+vertices. A perfect matching would inject \(S\) into \(N_c(S)\).
+We take the stars to be exactly the nonzero entries of \(A,B\) and
+call \(\G\) their \emph{directed support graph}.
+
+\begin{example}\label{ex:three}
+Bjerkevik and Botnan \cite[Example~11]{bb} give the inverse pair
+\[
+ A_0=\begin{pmatrix}1&1&1\\1&0&1\\1&1&0\end{pmatrix},
+ \qquad
+ B_0=\begin{pmatrix}-1&1&1\\1&-1&0\\1&0&-1\end{pmatrix}.
+\]
+Only \(y_1\) has arcs both ways with \(x_2\), and likewise with
+\(x_3\), so \(N_1(\{x_2,x_3\})=\{y_1\}\). At radius three match
+each \(x_i\) to \(y_i\). For \(i=2,3\), use \(x_i\to y_1\to x_1\to y_i\)
+and the direct return.
+See also \cite[Example~5.2]{interval} and \cite[Example~6.7]{bjerkevik}.
+\end{example}
+
+\begin{theorem}\label{thm:main}
+For every field \(\field\) and every positive odd integer \(c\) there is
+a solvable CI problem over \(\field\) whose \(c\)-weakening has no simple
+solution. More precisely, let
+\[
+ L=\frac{c+1}{2},\qquad k=2c-1,\qquad b=2^k,\qquad p=b-1 .
+\]
+For every integer \(h\ge1\) there are \(n\times n\) matrices \(A,B\)
+over \(\field\) with \(AB=BA=I_n\) and a left set \(S\) in their full
+directed support graph such that
+\begin{equation}\label{eq:counts}
+ n=(1+3L)b^h+3Lp^h,\qquad |S|=b^h,\qquad |N_c(S)|=3Lp^h .
+\end{equation}
+For fixed \(c\), as \(h\to\infty\) along these orders,
+\[
+ |S|=\Theta_c(n),\qquad |N_c(S)|=\Theta_c(n^{\beta_c}),
+ \qquad \beta_c=\log_b p<1 .
+\]
+\end{theorem}
+
+For fixed \(c\) the fraction \(|N_c(S)|/|S|=3L(p/b)^h\) tends to
+zero. Section~\ref{sec:modules} uses the same matrices to disprove
+Conjecture~6.1 on common refinements of persistence modules.
+
+\section{A rectangular pair of maps}\label{sec:rect}
+
+The left vertices will be words on \(b\) letters. On the right we
+place copies of those words and auxiliary words on \(b-1\) letters.
+We want short closed walks to avoid the copies, leaving only the
+smaller family available for matching. We first arrange the allowed
+moves of a single letter on a cycle.
+
+\subsection{Factoring a cyclic difference}
+
+Number the sites of a cycle by \(\Gamma=\cyc\), starting at \(0\).
+Let \(V=\mathbb Z^\Gamma\) be the column vectors with one integer at
+each site. Its basis vector \(e_i\) is \(1\) at \(i\) and zero elsewhere.
+The forward shift \(J\colon V\to V\) sends \(e_i\) to \(e_{i+1}\),
+including \(e_{b-1}\) to \(e_0\). Thus
+\[
+ (I-J)e_i=e_i-e_{i+1},\qquad ((I-J)x)_i=x_i-x_{i-1}.
+\]
+We factor this cyclic first difference through
+\(U=\mathbb Z^{\mathcal I}\), with basis \(f_a\) indexed by the
+auxiliary labels \(\mathcal I=\{1,\ldots,b-1\}\).
+
+\begin{definition}[Dyadic maps]\label{def:maps}
+For \(a\in\mathcal I\) let \(d_a\) be the largest power of two dividing
+\(a\). Define \(q_b,u_b\colon\mathcal I\to\Gamma\) by reducing
+\(a-d_a\) and \(a+d_a\), respectively, modulo \(b\). Define
+\(H\colon V\to U\) by its rows and \(C\colon U\to V\) by its columns,
+\[
+        (Hx)_a=x_a-x_{q_b(a)},\qquad C f_a=e_a-e_{u_b(a)} .
+\]
+A site subscript is read modulo \(b\). Thus \(CH\) acts on the
+\(b\) sites and \(HC\) on the \(b-1\) auxiliary labels.
+\end{definition}
+
+The two endpoints come from Fenwick's binary indexed tree
+\cite{fenwick}. In an array of length \(b\), the sum stored at \(a\)
+covers positions \(a-d_a+1,\ldots,a\). A prefix query takes this block
+and continues at \(a-d_a\), ending at zero. An update continues at
+\(a+d_a\), the next multiple of \(2d_a\). Since \(2d_a\mid b\), this
+endpoint is at most \(b\), and its block contains the previous one.
+Updates end at \(b\), the root storing the whole sum. We omit this
+root from \(\mathcal I\). On the cycle it represents site \(0\).
+
+For example, at \(b=32\), row \(30\) of \(H\) reads \(x_{30}-x_{28}\).
+Only label \(31\) has query endpoint \(30\), so
+\(He_{30}=f_{30}-f_{31}\). Both updates end at \(32\). Their
+contributions at site zero cancel in the product
+\[
+       CH e_{30}=(e_{30}-e_0)-(e_{31}-e_0)=e_{30}-e_{31}.
+\]
+
+\begin{proposition}\label{prop:dyadic}
+We have \(CH=I-J\) over the integers and hence over every field.
+\end{proposition}
+\begin{proof}
+Induct over all powers of two, recording the cycle length by a
+subscript. At length one the auxiliary set is empty and \(J_1=I_1\).
+At length \(2m\) put even sites first, then odd sites. Do the same
+for the auxiliary labels, omitting zero. Even labels reproduce the
+length-\(m\) maps on even sites since \(d_{2a}=2d_a\). The query
+and update from \(2r+1\) land at \(2r\) and \(2(r+1)\) modulo \(2m\).
+Thus
+\[
+ C_{2m}=\begin{pmatrix}C_m&-J_m\\0&I_m\end{pmatrix},
+ \qquad H_{2m}=\begin{pmatrix}H_m&0\\-I_m&I_m\end{pmatrix}.
+\]
+As the shift sends even index \(r\) to odd index \(r\) and odd
+index \(r\) to even index \(r+1\), the induction hypothesis gives
+\[
+ C_{2m}H_{2m}
+ =\begin{pmatrix}C_mH_m+J_m&-J_m\\-I_m&I_m\end{pmatrix}
+ =\begin{pmatrix}I_m&-J_m\\-I_m&I_m\end{pmatrix}=I_{2m}-J_{2m}.
+ \qedhere
+\]
+\end{proof}
+
+A move \(i\to a\to i'\) using nonzero entries of \(H\) and \(C\)
+starts in \(\{a,q_b(a)\}\) and ends in \(\{a,u_b(a)\}\). It adds
+\(0,d_a\) or \(2d_a\) modulo \(b\). In particular the letter either
+stays put or advances by a power of two. Since \(0<d_a<b\),
+\(H_{a,a}=C_{a,a}=1\) for every auxiliary label.
+
+\subsection{Words and short returns}
+
+Work now over \(\field\). Let \(X=\Gamma^h\), \(Y=\mathcal I^h\),
+\(m=b^h\), \(q=p^h\), and use the disjoint right labels
+\[
+        V_0=\{W_i:i\in X\}\sqcup\{T_a:a\in Y\}.
+\]
+Write \(\widehat H=H^{\otimes h}\), so
+\(\widehat H_{a,i}=\prod_{\ell=1}^h H_{a_\ell,i_\ell}\), and similarly
+\(\widehat C=C^{\otimes h}\). With \(W\) labels first, define
+\(F_0\colon\field^X\to\field^{V_0}\) and
+\(G_0\colon\field^{V_0}\to\field^X\) by
+\begin{equation}\label{eq:rect}
+ F_0=\begin{pmatrix}I_m\\ \widehat H\end{pmatrix},
+ \qquad G_0=\begin{pmatrix}R&\widehat C\end{pmatrix},
+ \qquad R=I_m-\widehat C\widehat H .
+\end{equation}
+Then \(G_0F_0=I_m\). Direct arcs from \(X\) to \(V_0\) by the
+nonzero entries of \(F_0\) and back by those of \(G_0\).
+
+In two steps through \(T_a\) each letter stays or advances by a power
+of two. A move from \(i\) through a copied word must use \(W_i\).
+By Proposition~\ref{prop:dyadic},
+\(\widehat C\widehat H=(I-J)^{\otimes h}\), whence
+\[
+ R e_i=\sum_{\varnothing\ne E\subseteq\{1,\ldots,h\}}
+              (-1)^{|E|+1}e_{i+\mathbf 1_E}.
+\]
+Here \(\mathbf 1_E\) adds one at the positions in \(E\). The empty
+term cancels the identity. Distinct subsets give distinct words since
+\(b\ge2\). Every move through \(W_i\) therefore advances a nonempty
+set of letters by one and fixes the rest.
+
+\begin{lemma}\label{lem:walk}
+A nonempty closed directed walk visiting a \(W\) label in this
+rectangular graph has length at least \(2(k+1)\).
+\end{lemma}
+\begin{proof}
+Start immediately before a visit to \(W\) and group the arcs in pairs.
+In some coordinate the first pair adds one. The remaining increments
+in that coordinate sum to \(-1\) modulo \(2^k\). Represent each remaining increment
+by \(0\) or \(2^s\) with \(s\ge0\). The low \(k\) bits of their sum
+are all ones. Adding \(r\) powers of two gives at most \(r\) ones in
+binary, since every carry merges two equal powers. Hence at least
+\(k\) further pairs are needed.
+\end{proof}
+
+\section{Square completion and short paths}\label{sec:completion}
+
+We complete the rectangular pair by routing the kernel of the left
+inverse to a new block. Repeating this operation puts the terminal
+block beyond reach from the initial one in \(c\) steps. We use three
+copies of \(V_0\) so that the return paths in Section~\ref{sec:count}
+can switch copies.
+
+Let \(\widetilde V=\{0,1,2\}\times V_0\) and put
+\[
+ F=\begin{pmatrix}F_0\\ F_0\\ F_0\end{pmatrix},\qquad
+ G=\begin{pmatrix}G_0&G_0&-G_0\end{pmatrix},\qquad
+ P=FG,\qquad D=I-P .
+\]
+The copy signs \((\varepsilon_0,\varepsilon_1,\varepsilon_2)=(1,1,-1)\)
+sum to one over every field. Thus \(GF=I_m\), and \(P,D\) are
+complementary projections onto \(\im F,\ker G\), respectively. In
+particular \(PD=DP=0\), \(DF=0\) and \(GD=0\).
+
+Arrange the vertex blocks in order of increasing height. For
+\(1\le i\le L\), insert the pair \(r_{i-1},u_i\) between \(x\) and \(z\).
+\[
+\begin{array}{c|cccc}
+ \text{block}  & x & r_{i-1} & u_i & z\\ \hline
+ \text{side}   & \text{left} & \text{right} & \text{left} & \text{right}\\
+ \text{height} & 0 & 2i-1 & 2i & 2L+1\\
+ \text{labels} & X & \widetilde V & \widetilde V & X
+\end{array}
+\]
+Each side has \(n=m+3L(m+q)\) vertices. We write \(r_j(v)\) for
+a vertex with local label \(v\) in block \(r_j\), and similarly in
+other blocks. Use the block names also for vectors indexed by the
+indicated labels. The matrix \(A\) sends the \(D\)-part of \(u_i\)
+to the preceding right block and its \(P\)-part toward the next one,
+using \(G\) at the far end. Its output is
+\begin{equation}\label{eq:A}
+ r_0=Fx+Du_1,\qquad
+ r_j=Pu_j+Du_{j+1}\quad(1\le j<L),\qquad
+ z=Gu_L .
+\end{equation}
+Define \(B\) from right to left by
+\begin{equation}\label{eq:B}
+ x'=Gr_0,\qquad
+ u_i'=Dr_{i-1}+Pr_i\quad(1\le i<L),\qquad
+ u_L'=Dr_{L-1}+Fz .
+\end{equation}
+Indeed, \eqref{eq:A} gives \(Gr_0=x\), \(Dr_{i-1}=Du_i\) for
+\(1\le i\le L\), \(Pr_i=Pu_i\) for \(1\le i<L\), and \(Fz=Pu_L\).
+Thus \(BA=I_n\), hence \(AB=I_n\). For \(L=1\) both interior ranges
+are empty.
+
+\begin{lemma}\label{lem:projection}
+Let \(S\) be the entire initial block \(x\). Every vertex of \(N_c(S)\)
+in the full directed support graph lies in some \(r_j\) and carries
+a copy of a \(T\) label.
+\end{lemma}
+\begin{proof}
+Take walks of length at most \(c\) from a vertex of \(S\) to
+\(y\in N_c(S)\) and back to the same vertex. Every arc changes height
+by one. Neither walk can visit \(z\), even internally, since its height
+is \(2L+1=c+2\).
+
+Project \(S\) to \(X\), and project every other visited vertex to its
+label in \(V_0\) by forgetting its block and copy. Each arc incident
+with \(S\) gives one arc of \(F_0\) or \(G_0\). An interior arc from
+\((\rho,v)\) to \((\sigma,w)\) arising from \(P\) has
+\[
+ 0\ne P_{(\sigma,w),(\rho,v)}
+    =\varepsilon_\rho\sum_{i\in X}(F_0)_{w,i}(G_0)_{i,v}.
+\]
+A nonzero summand gives \(v\to i\to w\). The converse is unnecessary
+since summands can cancel. For \(D\), unequal local labels give the
+negative of the same entry, while identical labels project to a
+zero-length walk.
+
+The replacements concatenate, including at reversals of height.
+Each leg has an arc incident with \(S\), so its projection has length
+at most \(1+2(c-1)=k\). Together they form a closed walk of length
+at most \(2k\). It is nonempty since the projected endpoints of each
+leg lie on opposite sides. By Lemma~\ref{lem:walk} the label of \(y\)
+cannot be a \(W\).
+\end{proof}
+
+\section{The exact neighborhood}\label{sec:count}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Place stars exactly at the nonzero entries of \(A,B\) in
+\eqref{eq:A} and \eqref{eq:B}. This gives a solvable CI problem.
+By Lemma~\ref{lem:projection} it remains to reach every
+\(r_j(v)\) with \(0\le j<L\) and \(v=(\rho,T_a)\).
+View \(a\in Y\) as a word of sites and write \(x(a)\) for its
+vertex in \(S\). Between \(x(a)\) and \(r_0(v)\) the outward and
+return entries are \(1\) and \(\varepsilon_\rho\), since each
+letter has \(H_{\alpha,\alpha}=C_{\alpha,\alpha}=1\).
+This covers \(j=0\), including all of \(c=1\).
+
+If \(j>0\), then \(c\ge3\) and \(4\mid b\). To climb and descend
+we need entries of both \(P\) and \(D\). For auxiliary words,
+\begin{equation}\label{eq:auxiliary}
+ P_{(\sigma,T_{a'}),(\rho,T_a)}
+   =\varepsilon_\rho\prod_{\ell=1}^h(HC)_{a'_\ell,a_\ell}.
+\end{equation}
+Applying row \(\alpha\) of \(H\) to \(C f_\alpha\) gives \(1\) plus
+an extra \(1\) if \(\alpha-d_\alpha\equiv\alpha+d_\alpha\pmod b\).
+As \(0<2d_\alpha\le b\), this happens only at \(\alpha=b/2\).
+This diagonal entry is zero in characteristic two. Switching copies
+alone would leave that zero factor in the product.
+The columns \(C f_{b/4}=e_{b/4}-e_{b/2}\) and
+\(C f_{b/2}=e_{b/2}-e_0\) yield the submatrix
+\[
+ \begin{array}{c|rr}
+ HC & b/4 & b/2\\ \hline
+ b/4 & 1 & 1\\
+ b/2 & -1 & 2
+ \end{array}.
+\]
+Replace each \(b/2\) in \(a\) by \(b/4\), obtaining \(a^*\).
+Set \(v^*=((\rho+1)\bmod 3,T_{a^*})\).
+Both \(P_{v^*,v}\) and \(P_{v,v^*}\) are now \(\pm1\) by
+\eqref{eq:auxiliary}. Changing copies makes both entries off the
+diagonal, so the corresponding entries of \(D\) are their negatives.
+For \(0\le i<j\) this gives
+\begin{equation}\label{eq:stairs}
+ \begin{aligned}
+ r_i(v)&\xrightarrow{\ D\ }u_{i+1}(v^*)\xrightarrow{\ P\ }r_{i+1}(v),\\
+ r_{i+1}(v)&\xrightarrow{\ P\ }u_{i+1}(v^*)\xrightarrow{\ D\ }r_i(v).
+ \end{aligned}
+\end{equation}
+Follow the upper line in increasing order of \(i\) and the lower
+line in decreasing order. With the two arcs at height zero, this gives
+a walk from \(x(a)\) to \(r_j(v)\) and one back to \(x(a)\), each of
+length \(2j+1\le c\). Each direction visits exactly \(j\) left vertices
+outside \(S\), the minimum forced by heights \(2,4,\ldots,2j\). Thus all \(3Lq\) right vertices carrying \(T\) labels belong to \(N_c(S)\).
+Since \(|S|=m\), this proves \eqref{eq:counts}.
+
+Take \(s=\lfloor\log_2(3L)\rfloor+1\) and \(h=sp\).
+Then \((b/p)^p=(1+1/p)^p\ge2\) gives
+\[
+ |N_c(S)|/|S|=3L(p/b)^h\le 3L/2^s<1.
+\]
+Hall's necessary condition fails, disproving Conjecture~6.10.
+For fixed \(c\), the growth bounds follow from
+\(n/b^h=1+3L+3L(p/b)^h\to1+3L\) and \(p^h=(b^h)^{\beta_c}\),
+including \(p=1,\ \beta_c=0\) at \(c=1\).
+\end{proof}
+
+\begin{example}[The same endpoint]\label{ex:19}
+For \(c=1,\ h=2\), the order is \(19\) and the four words in \(S\)
+have three neighbors. Among the vertices of \(S\), only \(x(i)\) has an arc to a given copy
+of \(W_i\). By the expansion of \(R e_i\), the arcs from that copy
+back to \(S\) end at exactly the other three words. Allowing different words
+for the two directions in \eqref{eq:neighbors} would add twelve such
+copies, giving fifteen neighbors in place of three.
+\end{example}
+
+\newpage
+\section{Two-parameter persistence}\label{sec:modules}
+
+Order \(\R^2\) coordinatewise and write \(\e=(1,1)\).
+A persistence module \(M\) assigns a vector space \(M_p\) over
+\(\field\) to each grade \(p\) and linear maps \(M_{p,q}\colon M_p\to M_q\)
+to \(p\le q\), with \(M_{p,p}=1\) and \(M_{q,r}M_{p,q}=M_{p,r}\).
+If every fiber \(M_p\) is finite-dimensional, we call \(M\)
+\emph{pointwise finite-dimensional}. Morphisms are families of linear maps commuting with these structure
+maps. Write \(M(t)_p=M_{p+t\e}\), translating the maps as well.
+For \(t\ge0\), a \(t\)-interleaving consists of morphisms
+\(\phi\colon M\to N(t)\) and \(\psi\colon N\to M(t)\) with
+\[
+ \psi_{p+t\e}\phi_p=M_{p,p+2t\e},\qquad
+ \phi_{p+t\e}\psi_p=N_{p,p+2t\e}
+\]
+at every \(p\) \cite[Definition~3.10]{bjerkevik}.
+
+A nonzero module is \emph{indecomposable} if it has no splitting
+into two nonzero summands. Equivalently its only idempotents are zero
+and the identity, since an idempotent splits the module into its image
+and kernel. For pointwise finite-dimensional modules, the multiset of
+indecomposable summands is unique up to isomorphism
+\cite[Theorem~2.2]{bjerkevik}. Let \(r(M)\) be the supremum of
+\(\dim X_p\) over indecomposable summands \(X\) of \(M\) and grades \(p\).
+
+\begin{definition}[Matching and refinement]\label{mod-erosion}
+Let \(M,N\) be pointwise finite-dimensional and \(t\ge0\).
+A \(t\)-matching is a partial bijection of the summand multisets.
+Paired terms must be \(t\)-interleaved and each unpaired term must
+be \(t\)-interleaved with zero. A \(t\)-refinement replaces each
+summand \(X\) by a subquotient \(X'/X''\) with submodules
+\(X''\subseteq X'\subseteq X\) satisfying
+\[
+ \im X_{p-t\e,p}\subseteq X'_p,\qquad
+ X''_p\subseteq\ker X_{p,p+t\e}
+\]
+at every grade, and takes the direct sum up to isomorphism.
+A common refinement admits both presentations
+\cite[Definitions~2.4, 2.6 and 3.8]{bjerkevik}.
+\end{definition}
+
+Write \(d_I,d_B,f_R\) for the infima of the nonnegative scales
+admitting an interleaving, a matching and a common refinement,
+respectively, with \(\inf\varnothing=\infty\) \cite[Definition~4.12]{bjerkevik}.
+Conjecture~6.1 of \cite{bjerkevik} asks whether a constant \(a\ge0\)
+exists such that, for all pointwise finite-dimensional \(M,N\) with
+\(r(M)<\infty\) and all \(\varepsilon\ge0\), an
+\(\varepsilon\)-interleaving implies the existence of a common
+\(a\,r(M)\varepsilon\)-refinement. The distance formulation asks for
+\(f_R(M,N)\le a\,r(M)d_I(M,N)\).
+
+\begin{definition}[Upset indicator]\label{mod-upset}
+An upset \(U\subseteq\R^2\) contains every grade above each of its
+grades. Its indicator \(\field_U\) has fiber \(\field\) on \(U\),
+identity maps within \(U\) and zero fibers elsewhere. For real \(t\)
+put \(U(t)=\{p:p+t\e\in U\}\), so \(\field_U(t)=\field_{U(t)}\).
+A module is \emph{upset-decomposable} if it is isomorphic to a direct
+sum of such indicators.
+\end{definition}
+
+Here are the criteria we need from
+\cite[Lemmas~6.3, 6.4 and 6.8]{bjerkevik}. We give the argument
+for our setting, including why the choice of decomposition is harmless.
+
+\begin{proposition}\label{prop:criteria}
+Let \(M=\bigoplus_{i=1}^n\field_{U_i}\),
+\(N=\bigoplus_{j=1}^n\field_{V_j}\), with \(n\ge1\) and all upsets
+nonempty. For \(t\ge0\), a \(t\)-interleaving exists if and only if there are
+inverse matrices \(A,B\) with
+\[
+ A_{ji}\ne0\ \Longrightarrow\ U_i\subseteq V_j(t),\qquad
+ B_{ij}\ne0\ \Longrightarrow\ V_j\subseteq U_i(t).
+\]
+Assume further that \(U_i\subseteq U_{i'}\) implies \(i=i'\),
+and likewise for the \(V_j\). Then \(r(M)=r(N)=1\).
+A \(t\)-matching exists if and only if a common \(t\)-refinement
+exists, and each exists exactly when some permutation \(\sigma\)
+satisfies \(U_i\subseteq V_{\sigma(i)}(t)\) and
+\(V_{\sigma(i)}\subseteq U_i(t)\) for every \(i\).
+\end{proposition}
+
+\begin{proof}
+A morphism \(\field_U\to\field_V(t)\) acts by one scalar on
+\(U\cap V(t)\). Indeed, any two grades there map by identities to
+their coordinatewise maximum. If \(p\in U\setminus V(t)\), naturality
+from \(p\) to its maximum with any grade of the intersection forces
+this scalar to vanish. Under \(U\subseteq V(t)\) every scalar works.
+
+Taking components gives the stated zero constraints. At a common
+upper bound of one grade from each upset, all fibers of all summands
+are active, so the interleaving equations require \(BA=AB=I_n\).
+Conversely, on every grade of \(U_i\) each nonzero product
+\(B_{i'j}A_{ji}\) acts through an active intermediate fiber by the
+two inclusions. The composite thus has column \(i\) of \(BA\), as
+required. The other composite uses \(AB\).
+
+At shift zero the scalar description gives
+\(\operatorname{End}(\field_U)\cong\field\) and, under the additional
+hypothesis, \(\operatorname{End}(M)\cong\field^n\). Every idempotent
+selects a subset of the coordinates. Each indecomposable summand is
+therefore isomorphic to one coordinate indicator. The projections in
+any indecomposable decomposition are orthogonal and sum to the identity on each
+vector, so each coordinate occurs exactly once. The same argument
+applies to \(N\), proving the rank assertion. No nonempty indicator interleaves
+with zero at any finite scale, since all its maps out of grades in
+its support are identities. The case \(n=1\) now gives the
+permutation criterion for matchings.
+
+Isomorphisms transport submodules, preserve the image and kernel
+conditions and induce isomorphisms of quotients. For \(X=\field_U\), the outgoing maps are injective, forcing \(X''=0\).
+A submodule has a full line or zero at each grade, with full lines
+persisting upward. Thus the possible replacements are exactly the
+indicators of upsets \(Z\) with \(U(-t)\subseteq Z\subseteq U\).
+They are nonzero. A matched pair \(U,V\) has the common replacement
+\(U\cap V\), since it contains \(U(-t)\) and \(V(-t)\).
+
+Conversely a common refinement gives an isomorphism
+\(\bigoplus_i\field_{Z_i}\simeq\bigoplus_j\field_{W_j}\), where
+\(U_i(-t)\subseteq Z_i\subseteq U_i\) and
+\(V_j(-t)\subseteq W_j\subseteq V_j\). These new supports may repeat.
+The isomorphism and its inverse form a \(0\)-interleaving of the
+refined sums, hence give two inverse matrices. A nonzero determinant term
+in each yields permutations \(\sigma,\tau\) such that
+\[
+           Z_i\subseteq W_{\sigma(i)}\subseteq Z_{\tau(\sigma(i))}.
+\]
+Following each finite cycle of \(\tau\circ\sigma\) forces equality.
+Hence \(U_i(-t)\subseteq V_{\sigma(i)}\) and
+\(V_{\sigma(i)}(-t)\subseteq U_i\), which are the desired inclusions after translation by \(-t\e\).
+\end{proof}
+
+\begin{corollary}\label{cor:persistence}
+Fix a field \(\field\). For every real \(K\ge1\) there are pointwise
+finite-dimensional, upset-decomposable persistence modules \(M,N\) over
+\(\field\) on \(\mathbb R^2\) such that
+\[
+             d_I(M,N)=1,\qquad K<d_B(M,N)=f_R(M,N)<\infty .
+\]
+\end{corollary}
+
+\begin{proof}
+Choose an odd integer \(c>K\) and use Theorem~\ref{thm:main}
+with \(|N_c(S)|<|S|\). Following \cite[Lemma~6.12]{bjerkevik},
+enumerate the vertices of the support graph by \(s=1,\ldots,2n\).
+Put \(\Delta=c+2n\), \(g=\Delta+c+1\) and \(p_s=(sg,-sg)\).
+Let \(\delta_s(v)=d(s,v)\) when finite and \(\Delta\) otherwise.
+A shortest path has no repetitions, so all finite distances are at
+most \(2n-1\). Define
+\begin{equation}\label{eq:upsets}
+ U_v=\bigcup_{s=1}^{2n}(p_s+\delta_s(v)\e+\R_{\ge0}^2),\qquad
+ M=\bigoplus_{i=1}^n\field_{U_{x_i}},\qquad
+ N=\bigoplus_{j=1}^n\field_{U_{y_j}} .
+\end{equation}
+All upsets are nonempty and all fibers have dimension at most \(n\).
+Since \(g>\Delta\), the first coordinates of the generators of \(U_v\)
+strictly increase with \(s\), while their second coordinates strictly
+decrease. Thus these \(2n\) generators are exactly its minimal grades.
+
+For real \(0\le t\le c\),
+\begin{equation}\label{eq:distance}
+ U_v\subseteq U_w(t)
+ \ \Longleftrightarrow\
+ \delta_s(w)\le\delta_s(v)+t\ \text{for all }s
+ \ \Longleftrightarrow\ d(v,w)\le t .
+\end{equation}
+Indeed, shift the \(s\)-th generator of \(U_v\) by \(t\e\).
+It lies at most \(\Delta+c<g\) above \(p_s\) in each coordinate,
+whereas any generator of \(U_w\) with index \(r\ne s\) is at least
+\(g\) above \(p_s\) in one coordinate. Thus only index \(s\) can cover it.
+For the second equivalence take \(s=v\), so \(\delta_v(v)=0\)
+and an unreachable target would cost \(\Delta>c\).
+Conversely, concatenate paths from \(s\) to \(v\) and from \(v\) to
+\(w\). If \(v\) is unreachable from \(s\), the inequality holds
+because \(\delta_s(v)=\Delta\).
+
+At \(t=0\), \eqref{eq:distance} excludes containments between
+distinct vertex upsets, so Proposition~\ref{prop:criteria} gives \(r(M)=r(N)=1\). At \(t=1\) the allowed cross entries are the
+arcs of \(\G\), and \(A,B\) give an interleaving. For \(0\le t<1\)
+there are no cross entries, so \(d_I=1\).
+
+Since walks between opposite sides have odd length, the eligible
+matched pairs for \(1\le t\le c\) are exactly the edges of
+\(\mathcal H_{\ell(t)}\) with \(\ell(t)=1+2\lfloor(t-1)/2\rfloor\).
+A perfect matching would also work in \(\mathcal H_c\), contrary
+to the deficit. Below \(1\) no pair is eligible. At scale \(\Delta\),
+comparison at equal indices gives \(U_v\subseteq U_w(\Delta)\)
+for all \(v,w\), so every bijection works. By the equality of the
+matching and refinement criteria at every scale,
+\[
+                   K<c\le d_B(M,N)=f_R(M,N)\le\Delta .
+                   \qedhere
+\]
+\end{proof}
+
+For any proposed \(a\ge0\), take \(K=\max\{1,a\}\). With
+\(\varepsilon=r(M)=1\) the resulting pair has no common refinement at
+scale \(a\), and \(f_R(M,N)>a\,r(M)d_I(M,N)\). This disproves both
+formulations of Conjecture~6.1.
+
+\section*{Formal verification}
+
+The Lean~4 namespace \texttt{TDA.Paper} contains \texttt{theorem\_1}
+and \texttt{corollary\_1} for the two main results.
+Its \texttt{proposition\_1} and \texttt{proposition\_2} give the cyclic
+factorization and the criteria for indicator sums. The result \texttt{TDA.joint\_witness} uses the same matrices and
+modules throughout \(1\le t\le c\). The accompanying proof map
+identifies the definitions and intermediate results.
+
+This revision develops the argument of~\cite{ren}. AI tools assisted
+with the formalization and the preparation of this manuscript.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{bjerkevik} H.~B. Bjerkevik.
+Stabilizing decomposition of multiparameter persistence modules.
+\emph{Foundations of Computational Mathematics} \textbf{26} (2026), 939--998.
+\href{https://doi.org/10.1007/s10208-025-09695-w}{doi:10.1007/s10208-025-09695-w}.
+
+\bibitem{bb} H.~B. Bjerkevik and M.~B. Botnan.
+Computational complexity of the interleaving distance.
+In \emph{34th International Symposium on Computational Geometry (SoCG 2018)},
+LIPIcs \textbf{99} (2018), 13:1--13:15.
+\href{https://doi.org/10.4230/LIPIcs.SoCG.2018.13}{doi:10.4230/LIPIcs.SoCG.2018.13}.
+
+\bibitem{interval} H.~B. Bjerkevik.
+On the stability of interval decomposable persistence modules.
+\emph{Discrete \& Computational Geometry} \textbf{66} (2021), 92--121.
+\href{https://doi.org/10.1007/s00454-021-00298-0}{doi:10.1007/s00454-021-00298-0}.
+
+\bibitem{fenwick} P.~M. Fenwick.
+A new data structure for cumulative frequency tables.
+\emph{Software: Practice and Experience} \textbf{24}, no.~3 (1994), 327--336.
+\href{https://doi.org/10.1002/spe.4380240306}{doi:10.1002/spe.4380240306}.
+
+\bibitem{ren} J.~Ren.
+No uniform weakening for constrained invertibility.
+Zenodo, version 006 (2026).
+\href{https://doi.org/10.5281/zenodo.24545866}{doi:10.5281/zenodo.24545866}.
+\end{thebibliography}
+\end{document}

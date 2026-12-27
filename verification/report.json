@@ -1,0 +1,165 @@
+{
+  "result": "PASS",
+  "lean": "Lean (version 4.32.0, x86_64-w64-windows-gnu, commit 8c9756b28d64dab099da31a4c09229a9e6a2ef35, Release)",
+  "lake": "Lake version 5.0.0-src+8c9756b (Lean version 4.32.0)",
+  "dependencies": {
+    "Cli": "88679d088c9720c27ebdf2ba4dafe17341747f94",
+    "LeanSearchClient": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+    "Qq": "38d591e778f100aec9762bb582f9c7f55f50e9dc",
+    "aesop": "a7dbf0c63b694e47f425f3dcddbc0e178bb432d3",
+    "batteries": "023ce7d62a0531e22a5331e20b587817a80d49ff",
+    "importGraph": "7e9612bf0b9ee66db3cb5b9988a35afc706f5a12",
+    "mathlib": "81a5d257c8e410db227a6665ed08f64fea08e997",
+    "plausible": "e12c1910fe855cbfc38803cd4e55543906d5fa62",
+    "proofwidgets": "6e311e2a844da9b2cc3971187df2fe0066947b93"
+  },
+  "audit": {
+    "modules": 50,
+    "module_entries_including_helpers": 1449,
+    "distinct_names": 1433,
+    "named_axiom_reports": 56,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "linters": 15,
+    "lint_declarations": 697,
+    "lint_generated": 736
+  },
+  "kernel": "both",
+  "jobs": "1",
+  "clean_tracked_dependencies": true,
+  "checks": [
+    {
+      "command": "python -X utf8 scripts/source_check.py",
+      "result": "PASS",
+      "elapsed_seconds": 0.2,
+      "log": "source.log"
+    },
+    {
+      "command": "python -X utf8 checks/finite.py",
+      "result": "PASS",
+      "elapsed_seconds": 0.2,
+      "log": "finite.log"
+    },
+    {
+      "command": "lean --version",
+      "result": "PASS",
+      "elapsed_seconds": 0.1,
+      "log": "lean.log"
+    },
+    {
+      "command": "lake --version",
+      "result": "PASS",
+      "elapsed_seconds": 0.1,
+      "log": "lake.log"
+    },
+    {
+      "command": "lake build",
+      "result": "PASS",
+      "elapsed_seconds": 471.2,
+      "log": "build.log"
+    },
+    {
+      "command": "lake lint --builtin-only",
+      "result": "PASS",
+      "elapsed_seconds": 16.8,
+      "log": "lint-text.log"
+    },
+    {
+      "command": "lake env lean checks/Lint.lean",
+      "result": "PASS",
+      "elapsed_seconds": 11.0,
+      "log": "lint-declarations.log"
+    },
+    {
+      "command": "lake env lean checks/Claims.lean",
+      "result": "PASS",
+      "elapsed_seconds": 11.0,
+      "log": "claims.log"
+    },
+    {
+      "command": "lake env lean checks/Audit.lean",
+      "result": "PASS",
+      "elapsed_seconds": 11.0,
+      "log": "axioms.log"
+    },
+    {
+      "command": "lake env leanchecker -v TDA",
+      "result": "PASS",
+      "elapsed_seconds": 135.0,
+      "log": "kernel-project.log"
+    },
+    {
+      "command": "lake env leanchecker --fresh -v TDA",
+      "result": "PASS",
+      "elapsed_seconds": 545.4,
+      "log": "kernel-fresh.log"
+    }
+  ],
+  "sha256": {
+    "checks/Audit.lean": "600698e386d036d94b5120d693960235dd718b1967c27eb7bdae40e47c91908f",
+    "checks/Claims.lean": "25554b895d69ba38158dc860ecf41390ee6502a740217a01142feb5e27e03137",
+    "checks/finite.py": "e908817ca52317a803895b5791ba6d1251149891699e995c4a22e8277fe7887c",
+    "checks/Lint.lean": "0526ac946e212df68c2845433e5f7c82065fec9ed69dd82b7fd05cf86c2759fc",
+    "lake-manifest.json": "fc038863f54b0cefa814a2a86c5307dbbc786ab6170a6db2f8e91016d239c318",
+    "lakefile.toml": "f45cbe0c6d4f78a061c87b05a87d20b0692515dfa726a8586ca5080dd8943414",
+    "lean-toolchain": "2773c517aa90b66ea8a2c52bddddf84393157797f8341be0df45294fff7fd32e",
+    "manuscript/Ren_Lean_revision.pdf": "a49e2242250a9792db9b07fefdecfaaa982dac5100ae30a18db1a43550c8d447",
+    "manuscript/Ren_Lean_revision.tex": "2cbefb7b03db4bcebcb2e25871e311fdefa26860468d10d699ffba65186998ac",
+    "scripts/source_check.py": "6d795d395e6622688e63a5eee37e99c5cdb8796150687e010b757d5b11ab62f4",
+    "scripts/verify.ps1": "faf0fa044c404cd7db32c569466dec8706aeeeb906a0dbe4006dd6e801f3668b",
+    "scripts/verify.py": "f4a9688b77df685d34085face956bfbef1e67ebfc0d0321a838047e076c5d98c",
+    "TDA/CI/Binary.lean": "3363b2d6320ff93c37627ca2f613e16ef028a960d57b766afd507bdd380d686b",
+    "TDA/CI/Canonical.lean": "4b0dc567e4cde6d4304fe30e6bb222636d83ea8c8fb6ac281b233aaada330599",
+    "TDA/CI/Count.lean": "44dfb7be91569ca7580f6ceb7e87fbf35e3104734a7114f6ce89bfd390f9fff6",
+    "TDA/CI/Dyadic.lean": "11f5f8bab396872861fd4b88a6dad34587049db8b3556efd2725169d95184a75",
+    "TDA/CI/DyadicEntries.lean": "73f538df15c9b400349b107190aebc016db38aaecd6433dbd3033294bc60fa56",
+    "TDA/CI/DyadicFenwick.lean": "a736db41a6a3ad23606aada13b636bebb936044fd96dffe2ce83b6d399687797",
+    "TDA/CI/EndpointExample.lean": "5674e984bdbe8940d072160adecc4e6a368a601cc3ff5daa8aba86aca1fc203d",
+    "TDA/CI/Growth.lean": "0370e3e829e6d18c3b4a202d8abf72e532e22d1865925ee2ca864a75596aeb8a",
+    "TDA/CI/Integer.lean": "f4a422d5a60145f49e48aa037885df3826843abfa82740c1a2c36ac248c01d78",
+    "TDA/CI/Inverse.lean": "2efc5cefc842714b600d220475327c543c0b848a0461be0996413371e409ef8b",
+    "TDA/CI/Main.lean": "b16a259c3a3af97217b660a4d95aa46a09f83408178940c9c7acc9856f519fa8",
+    "TDA/CI/Problem.lean": "2c2c2a59848f79b3cd12a50e153de088a1b9b72d767142d11ed4d65197d5d3d3",
+    "TDA/CI/Profile.lean": "51f3ef88b56de82dbf513c51d67efb4fc04587c92e3d430a3f9a3315f3e3aab2",
+    "TDA/CI/Projection.lean": "fc07b34ed3ee9a0273191104ba8a2b2d857437c9cf5bb87b232ec58f85a0b650",
+    "TDA/CI/Returns.lean": "7a30fffba32c4d683478100800d1f66dfc1aa92b1c0246e070af164da575a5bf",
+    "TDA/CI/Rows.lean": "b907b0aa114c51859a0e0238db3641b8b23386962608c46389be509a1eac5799",
+    "TDA/CI/Seed.lean": "dd35863b173280388c2326e8573d20dbf94fdfe248cab8d485011fabe8d688d6",
+    "TDA/CI/Square.lean": "6a2a3dc4b136f2f7bc6a8bb6a0ece1ffb6b06b46f560264fc3c20bc84e07b302",
+    "TDA/CI/Tensor.lean": "181a5c790d2954e05105ff0e963481ab6e2c517b46ff197ca637402da2147b90",
+    "TDA/CI/Visits.lean": "6cd8697f3ad1e7e08d3d2c9c58db7d55b543a0f86db9cab502cc0d11cbe7cd2a",
+    "TDA/Examples.lean": "7091ebcbba40ed1f1495c18aa956d3665bfc8499be8ffa85f2d73c3338ff4fd8",
+    "TDA/General/Barcode.lean": "f1c4fdac0f2b1768bb30d77037e237bffb2b33e497ae5ab537a49171a35b1c0f",
+    "TDA/General/BarcodeSplit.lean": "0e022f818a8f4e5c1cb728ea3feb41932ee6bdd5c189d5441de3aab97565fe81",
+    "TDA/General/Base.lean": "7b16aed0a7e5cf2e1addd84ec4d6e710c9397c4eb9b89870035229f07802b356",
+    "TDA/General/DirectSum.lean": "2b7f331f4fae8960e72406f5a7a37b7eade1fffaa4bb6efe38c4096646f32a66",
+    "TDA/General/Main.lean": "b76b11ce234d672b850fa64f59b04e23b56c35e1c7fcd67040f1ae04deff82ad",
+    "TDA/General/Matching.lean": "f1aea45d0cfee6c4fb87887971b42c127b670381f4947b40dd734bdfe3a55752",
+    "TDA/General/MatchingBase.lean": "a97eb64716526fba1badafb3233626ff930fdace149c229c9659ec200554f030",
+    "TDA/General/Neighborhood.lean": "f83befc56ec6f2c1981d392f66e73bd6061968efe69c215339430f5af5c4e079",
+    "TDA/General/Refinement.lean": "64c26e271e99c701f8d90896a97ec7e4c561cdea63a2e4957206376bd8f0ea7f",
+    "TDA/General/Split.lean": "7d066dc1fb5ea4418cb799e76531bb34c902a13ee81bbf77258d770d87cf79de",
+    "TDA/Paper.lean": "74fd52ebbb4efb8e670ed9d6babd9e74669802cf5af5f3270601da9a72ac1fdf",
+    "TDA/Path.lean": "825fb5c4ab79fa90aba69c00284aba6cdce007ae7d2622b6e1829396ca6891a8",
+    "TDA/Persistence/Basic.lean": "c8b51a347550c5c8df70c2201acad5d8150fc81bfbb73b7337dbb08b467a960d",
+    "TDA/Persistence/Distances.lean": "53d7fab3833060e3dc23dec66f25f0d77ebb91f8fa4c27b48c7ec5a0c7945a62",
+    "TDA/Persistence/Erosion.lean": "a428b3fe8078c03400783293ba12714775f538c0a99d18f46a2ee10d2818eaa1",
+    "TDA/Persistence/ErosionDiagram.lean": "6f2cc7f76538edb194fe817a6968d163b954623deffb37902edd2c3fa5905cd8",
+    "TDA/Persistence/ErosionPiece.lean": "8ad7742d5d3cf3f742505453cd8ad080f809b05e0bb2f8c3d3565883fb906809",
+    "TDA/Persistence/Geometry.lean": "e6e6b7a177e8a06b1b7f7cc7c66df6c5516a382b78d4d168d437daf34dabb45f",
+    "TDA/Persistence/Indicator.lean": "aea1d6e5b30b8b8b169cc535458d21cce08e87cc6038b85f1526e94e2cbbe15f",
+    "TDA/Persistence/IndicatorImages.lean": "af6b965e094e8397390768cb8ca52a2b967fbdbd1a8a3c2a5f57c5149853109d",
+    "TDA/Persistence/IndicatorSummands.lean": "41fba6406e537b067b6343d6bd5c265d5c1b0f3d46a93e23e39eab8afb6ccd18",
+    "TDA/Persistence/Main.lean": "99f0acc7ca3f5cc0085801b471f0b4c5c31e8c50999a887fe06f73fbbf9f4a49",
+    "TDA/Persistence/Modules.lean": "fe9c4ac438f9d0160327890128473662811b5ad41800bc90d21ff95fedc57e31",
+    "TDA/Persistence/ModulesBasic.lean": "1e877e67ecf1574f38eecfbf4c1b5421588b15cba6692f3abe1813dcadc6fee6",
+    "TDA/Persistence/ModulesSum.lean": "8819a00293573e6d2cc644a0d384dc515f9b459fb6885a64bb7ce72abefd38d5",
+    "TDA/Persistence/Original.lean": "49f59b989695a8793488630d6e943dbaec1479dc625c76013ded0c214a297bab",
+    "TDA/Persistence/Refinement.lean": "05bf4f5329e9b807934bda445dd8d005c663abcf9a123657cc8cbdf72c7f2002",
+    "TDA/Threshold.lean": "4909ec64746568ecf1d9461802de7507b4fc365459904e97bd4739117db76b2e",
+    "TDA.lean": "d861963f9ede46dce512ee104a4e0a5e83460418271c217368c938905bebf700"
+  }
+}

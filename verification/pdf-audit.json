@@ -1,0 +1,233 @@
+{
+  "result": "PASS",
+  "pages": 8,
+  "dpi": 144,
+  "pixels": 15510528,
+  "color_pixels": 0,
+  "documents": {
+    "main": {
+      "tex": "manuscript/Ren_Lean_revision.tex",
+      "pdf": "manuscript/Ren_Lean_revision.pdf",
+      "tex_sha256": "2cbefb7b03db4bcebcb2e25871e311fdefa26860468d10d699ffba65186998ac",
+      "pdf_sha256": "a49e2242250a9792db9b07fefdecfaaa982dac5100ae30a18db1a43550c8d447",
+      "page_count": 8,
+      "labels": {
+        "sec:matching": {
+          "number": 1,
+          "page": 1
+        },
+        "def:ci": {
+          "number": 1,
+          "page": 1
+        },
+        "def:graph": {
+          "number": 2,
+          "page": 1
+        },
+        "eq:neighbors": {
+          "number": 1,
+          "page": 1
+        },
+        "ex:three": {
+          "number": 1,
+          "page": 1
+        },
+        "thm:main": {
+          "number": 1,
+          "page": 2
+        },
+        "eq:counts": {
+          "number": 2,
+          "page": 2
+        },
+        "sec:rect": {
+          "number": 2,
+          "page": 2
+        },
+        "def:maps": {
+          "number": 3,
+          "page": 2
+        },
+        "prop:dyadic": {
+          "number": 1,
+          "page": 3
+        },
+        "eq:rect": {
+          "number": 3,
+          "page": 3
+        },
+        "lem:walk": {
+          "number": 1,
+          "page": 3
+        },
+        "sec:completion": {
+          "number": 3,
+          "page": 4
+        },
+        "eq:A": {
+          "number": 4,
+          "page": 4
+        },
+        "eq:B": {
+          "number": 5,
+          "page": 4
+        },
+        "lem:projection": {
+          "number": 2,
+          "page": 4
+        },
+        "sec:count": {
+          "number": 4,
+          "page": 5
+        },
+        "eq:auxiliary": {
+          "number": 6,
+          "page": 5
+        },
+        "eq:stairs": {
+          "number": 7,
+          "page": 5
+        },
+        "ex:19": {
+          "number": 2,
+          "page": 5
+        },
+        "sec:modules": {
+          "number": 5,
+          "page": 6
+        },
+        "mod-erosion": {
+          "number": 4,
+          "page": 6
+        },
+        "mod-upset": {
+          "number": 5,
+          "page": 6
+        },
+        "prop:criteria": {
+          "number": 2,
+          "page": 6
+        },
+        "cor:persistence": {
+          "number": 1,
+          "page": 7
+        },
+        "eq:upsets": {
+          "number": 8,
+          "page": 7
+        },
+        "eq:distance": {
+          "number": 9,
+          "page": 7
+        }
+      },
+      "references": 5,
+      "pages": [
+        {
+          "page": 1,
+          "links": 5,
+          "fonts": 17,
+          "ink_margins_pt": [
+            72.0,
+            71.5,
+            72.0,
+            42.5
+          ],
+          "pixels": 1938816,
+          "color_pixels": 0
+        },
+        {
+          "page": 2,
+          "links": 2,
+          "fonts": 12,
+          "ink_margins_pt": [
+            71.5,
+            74.5,
+            71.0,
+            42.5
+          ],
+          "pixels": 1938816,
+          "color_pixels": 0
+        },
+        {
+          "page": 3,
+          "links": 1,
+          "fonts": 16,
+          "ink_margins_pt": [
+            72.0,
+            74.5,
+            71.0,
+            42.0
+          ],
+          "pixels": 1938816,
+          "color_pixels": 0
+        },
+        {
+          "page": 4,
+          "links": 3,
+          "fonts": 11,
+          "ink_margins_pt": [
+            72.0,
+            72.5,
+            71.0,
+            42.5
+          ],
+          "pixels": 1938816,
+          "color_pixels": 0
+        },
+        {
+          "page": 5,
+          "links": 7,
+          "fonts": 13,
+          "ink_margins_pt": [
+            72.0,
+            72.5,
+            72.0,
+            42.0
+          ],
+          "pixels": 1938816,
+          "color_pixels": 0
+        },
+        {
+          "page": 6,
+          "links": 6,
+          "fonts": 16,
+          "ink_margins_pt": [
+            72.0,
+            72.5,
+            71.0,
+            42.0
+          ],
+          "pixels": 1938816,
+          "color_pixels": 0
+        },
+        {
+          "page": 7,
+          "links": 2,
+          "fonts": 14,
+          "ink_margins_pt": [
+            72.0,
+            74.0,
+            72.0,
+            42.0
+          ],
+          "pixels": 1938816,
+          "color_pixels": 0
+        },
+        {
+          "page": 8,
+          "links": 8,
+          "fonts": 11,
+          "ink_margins_pt": [
+            72.0,
+            74.5,
+            72.0,
+            42.0
+          ],
+          "pixels": 1938816,
+          "color_pixels": 0
+        }
+      ]
+    }
+  }
+}

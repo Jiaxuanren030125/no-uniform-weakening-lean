@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "Please cite this software for the formal proofs and the referenced preprint for the mathematical results."
+type: software
+title: "No uniform weakening for constrained invertibility — Lean 4 formalization"
+authors:
+  - family-names: Ren
+    given-names: Jiaxuan
+version: "0.1.0"
+doi: "10.5281/zenodo.25675404"
+repository-code: "https://github.com/Jiaxuanren030125/no-uniform-weakening-lean"
+license: Apache-2.0
+abstract: "Lean 4 proofs of the constrained invertibility and two-parameter persistence counterexamples in Jiaxuan Ren's preprint. The repository also contains the revised manuscript and verification records."
+keywords:
+  - Lean 4
+  - formal verification
+  - constrained invertibility
+  - multiparameter persistence
+  - topological data analysis
+references:
+  - type: generic
+    status: preprint
+    title: "No uniform weakening for constrained invertibility"
+    authors:
+      - family-names: Ren
+        given-names: Jiaxuan
+    year: 2026
+    version: "v006"
+    doi: "10.5281/zenodo.24545866"
+    url: "https://zenodo.org/records/24545866"
+    publisher:
+      name: Zenodo

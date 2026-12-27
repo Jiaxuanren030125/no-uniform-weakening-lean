@@ -1,0 +1,98 @@
+TDA.Paper.theorem_1.{u} (𝕜 : Type u) [Field 𝕜] (c : ℕ) (_hc : 0 < c) (hc : Odd c) :
+  have L := (c + 1) / 2;
+  have b := 2 ^ (2 * c - 1);
+  have p := b - 1;
+  have n := fun h => (1 + 3 * L) * b ^ h + 3 * L * p ^ h;
+  have β := Real.logb ↑b ↑p;
+  (∃ m, 0 < m ∧ ∃ P, CI.Feasible 𝕜 P ∧ ¬CI.Simple 𝕜 (P.weaken c)) ∧
+    (∀ (h : ℕ),
+        1 ≤ h →
+          ∃ A B S, A * B = 1 ∧ B * A = 1 ∧ S.ncard = b ^ h ∧ (neighbors (support A B) c S).ncard = 3 * L * p ^ h) ∧
+      β < 1 ∧
+        ((fun h => ↑(b ^ h)) =Θ[Filter.atTop] fun h => ↑(n h)) ∧
+          (fun h => ↑(3 * L * p ^ h)) =Θ[Filter.atTop] fun h => ↑(n h) ^ β
+TDA.Paper.proposition_1.{u} (𝕜 : Type u) [Field 𝕜] (k : ℕ) :
+  Dyadic.integerC k * Dyadic.integerH k = 1 - Dyadic.integerShift k ∧
+    Dyadic.fenwickC 𝕜 k * Dyadic.fenwickH 𝕜 k = 1 - Dyadic.shift 𝕜 k
+TDA.Paper.proposition_2.{u} (𝕜 : Type u) [Field 𝕜] {n : ℕ} (hn : 0 < n) (U V : Fin n → Upset) {t : ℝ} (ht : 0 ≤ t) :
+  have M := Diagram.family 𝕜 U;
+  have N := Diagram.family 𝕜 V;
+  (Interleaving M N ht ↔
+      ∃ A B,
+        A * B = 1 ∧
+          B * A = 1 ∧
+            (∀ (i j : Fin n), A j i ≠ 0 → Covers (U i) (V j) t) ∧ ∀ (j i : Fin n), B i j ≠ 0 → Covers (V j) (U i) t) ∧
+    (Summand.Separated U →
+      Summand.Separated V →
+        IsGreatest (ranks M) 1 ∧
+          IsGreatest (ranks N) 1 ∧
+            (Matching M N ht ↔ Matched U V t) ∧
+              (HasCommon M N ht ↔ Matched U V t) ∧ bottleneckDist M N = refinementDist M N)
+TDA.Paper.corollary_1.{u} (𝕜 : Type u) [Field 𝕜] (K : ℝ) (hK : 1 ≤ K) :
+  ∃ M N,
+    PFD M ∧
+      PFD N ∧
+        FiniteUpsetSum M ∧
+          FiniteUpsetSum N ∧
+            interleavingDist M N = 1 ∧
+              ENNReal.ofReal K < bottleneckDist M N ∧ bottleneckDist M N = refinementDist M N ∧ refinementDist M N < ∞
+TDA.Dyadic.integerCH_column30 :
+  (Dyadic.integerC 5 * Dyadic.integerH 5).mulVec (Pi.single 30 1) = Pi.single 30 1 - Pi.single 31 1
+TDA.Dyadic.Canonical.step_arcs.{u} {k h : ℕ} (𝕜 : Type u) [Field 𝕜] {l : ℕ} (i : Fin l) (ρ : Fin 3)
+  (a : Fin h → Dyadic.Aux (k + 2)) :
+  have s := Dyadic.Canonical.system 𝕜 (k + 1) h;
+  have R := support (sqA l (tripleF s.F) (tripleG s.G)) (sqB l (tripleF s.F) (tripleG s.G));
+  have v := Dyadic.Canonical.label ρ a;
+  have w := Dyadic.Canonical.label (Dyadic.Canonical.nextCopy ρ) (Dyadic.Canonical.partnerWord a);
+  R (Sum.inr (Sum.inr (i.castSucc, v))) (Sum.inl (Sum.inr (i.castSucc, w))) ∧
+    R (Sum.inl (Sum.inr (i.castSucc, w))) (Sum.inr (Sum.inr (i.succ, v))) ∧
+      R (Sum.inr (Sum.inr (i.succ, v))) (Sum.inl (Sum.inr (i.castSucc, w))) ∧
+        R (Sum.inl (Sum.inr (i.castSucc, w))) (Sum.inr (Sum.inr (i.castSucc, v)))
+TDA.Dyadic.Canonical.char_two_entries.{u} {k h : ℕ} (𝕜 : Type u) [Field 𝕜] [CharP 𝕜 2] (ρ : Fin 3)
+  (a : Fin h → Dyadic.Aux (k + 2)) :
+  have v := Dyadic.Canonical.label ρ a;
+  have w := Dyadic.Canonical.label (Dyadic.Canonical.nextCopy ρ) (Dyadic.Canonical.partnerWord a);
+  Dyadic.Canonical.P 𝕜 k h w v = 1 ∧
+    Dyadic.Canonical.P 𝕜 k h v w = 1 ∧ Dyadic.Canonical.D 𝕜 k h w v = 1 ∧ Dyadic.Canonical.D 𝕜 k h v w = 1
+TDA.General.conjecture_6_1_false.{u} (𝕜 : Type u) [Field 𝕜] : ¬Conjecture61 𝕜
+TDA.bjerkevik_6_10_false.{u} (𝕜 : Type u) [Field 𝕜] :
+  ¬∃ c, 1 ≤ c ∧ Odd c ∧ ∀ (n : ℕ) (P : CI n), CI.Feasible 𝕜 P → CI.RowSimple 𝕜 (P.weaken c)
+TDA.joint_witness.{u} (𝕜 : Type u) [Field 𝕜] (K : ℝ) (hK : 1 ≤ K) :
+  ∃ c,
+    Odd c ∧
+      K < ↑c ∧
+        ∃ n,
+          0 < n ∧
+            ∃ A B,
+              have M := Diagram.family 𝕜 (Planar.leftFamily A B c);
+              have N := Diagram.family 𝕜 (Planar.rightFamily A B c);
+              A * B = 1 ∧
+                B * A = 1 ∧
+                  CI.Feasible 𝕜 (CI.ofMatrices A B) ∧
+                    IsGreatest (ranks M) 1 ∧
+                      interleavingDist M N = 1 ∧
+                        ENNReal.ofReal K < bottleneckDist M N ∧
+                          bottleneckDist M N = refinementDist M N ∧
+                            refinementDist M N < ∞ ∧
+                              ∀ (t : ℝ) (ht : 1 ≤ t),
+                                t ≤ ↑c →
+                                  ¬CI.RowSimple 𝕜 ((CI.ofMatrices A B).weaken (oddRadius t)) ∧
+                                    ¬Matching M N ⋯ ∧ ¬HasCommon M N ⋯
+TDA.EndpointExample.endpoint_example.{u} (𝕜 : Type u) [Field 𝕜] :
+  Fintype.card EndpointExample.V = 19 ∧
+    (EndpointExample.system 𝕜).A * (EndpointExample.system 𝕜).B = 1 ∧
+      (EndpointExample.system 𝕜).B * (EndpointExample.system 𝕜).A = 1 ∧
+        EndpointExample.initial.ncard = 4 ∧
+          (neighbors (EndpointExample.graph 𝕜) 1 EndpointExample.initial).ncard = 3 ∧
+            (EndpointExample.splitNeighbors (EndpointExample.graph 𝕜) 1 EndpointExample.initial).ncard = 15 ∧
+              (EndpointExample.splitNeighbors (EndpointExample.graph 𝕜) 1 EndpointExample.initial \
+                    neighbors (EndpointExample.graph 𝕜) 1 EndpointExample.initial).ncard =
+                12
+TDA.General.split_iff_binarySum.{u} {𝕜 : Type u} [Field 𝕜] {X M : Diagram 𝕜} :
+  Nonempty (Split X M) ↔ ∃ Y, M.Iso (binarySum X Y)
+TDA.General.Split.pfd.{u} {𝕜 : Type u} [Field 𝕜] {X M : Diagram 𝕜} (s : Split X M) (h : PFD M) : PFD X
+TDA.General.indecomp_iff_unsplit.{u} {𝕜 : Type u} [Field 𝕜] {M : Diagram 𝕜} : Indecomp M ↔ UnsplitDiagram M
+TDA.General.barcode_iff_unsplit.{u} {𝕜 : Type u} [Field 𝕜] {M : Diagram 𝕜} {J : Type} (A : J → Diagram 𝕜) :
+  Barcode M A ↔ (∀ (j : J), UnsplitDiagram (A j)) ∧ M.Iso (Diagram.sum A)
+TDA.General.ranks_eq_unsplit.{u} {𝕜 : Type u} [Field 𝕜] (M : Diagram 𝕜) :
+  ranks M = {n | ∃ X, UnsplitDiagram X ∧ (∃ Y, M.Iso (binarySum X Y)) ∧ ∃ p, Module.finrank 𝕜 (X.obj p) = n}
